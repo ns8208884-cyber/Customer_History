@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid input accepted; known contracts encoded.,160 rows accepted; 3 contract categories encoded.,PASS,"rows=160; missing cells=0; contract categories=['Annual', 'Monthly', 'Quarterly']; encoded columns=['contract_Annual', 'contract_Monthly', 'contract_Quarterly']."
+T02,Missing or empty input,Missing numeric values use training median; missing contract uses training mode.,Synthetic missing row imputed successfully.,PASS,"Synthetic-only test; numeric result=[30.5, 509.5, 4.0]; contract result=Quarterly. Actual source missing cells=0."
+T03,Constraint violation,"churn outside {{0,1}} rejected.",Synthetic churn=2 rejected.,PASS,Synthetic fixture validation errors=['churn must be 0 or 1']; observed validator result=['churn must be 0 or 1'].
+T04,No customer overlap across split,No customer identifier occurs in both partitions.,No customer_id overlap.,PASS,"train rows=120; test rows=40; train IDs=['CUSTOMER-001', 'CUSTOMER-003', 'CUSTOMER-004', 'CUSTOMER-005', 'CUSTOMER-007', 'CUSTOMER-008']; test IDs=['CUSTOMER-002', 'CUSTOMER-006']; overlap=[]."
+T05,Unseen contract category,Unknown category transforms without exception.,Synthetic 'Two-year' transforms to zero known-category indicators.,PASS,"handle_unknown='ignore'; vector=[0, 0, 0]."
