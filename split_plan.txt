@@ -1,0 +1,16 @@
+CUSTOMER HISTORY SPLIT PLAN
+Input: practice-data.csv (fictional practice data)
+Rows: 160 | Unique customer IDs: 8
+Train: 120 rows (75.0%) | Test: 40 rows (25.0%)
+Method: GroupShuffleSplit(test_size=0.25, random_state=42), grouped by customer_id.
+Train IDs: ['CUSTOMER-001', 'CUSTOMER-003', 'CUSTOMER-004', 'CUSTOMER-005', 'CUSTOMER-007', 'CUSTOMER-008']
+Test IDs: ['CUSTOMER-002', 'CUSTOMER-006']
+Overlap: []
+Reason: customer_id repeats across rows; grouping prevents the same ID appearing in both sets.
+Preprocessing fit on TRAIN ONLY:
+- Numeric median imputer: ['tenure_months', 'monthly_charge', 'tickets']
+- Categorical most-frequent imputer: ['contract']
+- OneHotEncoder(handle_unknown='ignore'): ['contract_Annual', 'contract_Monthly', 'contract_Quarterly']
+Target churn is not used to fit preprocessing. customer_id is for grouping/audit only, not a model predictor.
+Original missing cells: 0; exact duplicate rows: 0; repeated customer_id rows: 152.
+Limitation: only 8 unique IDs, so holdout is small and estimates are unstable. No timestamp exists for temporal splitting.
